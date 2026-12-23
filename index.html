@@ -10,7 +10,7 @@
   <meta name="theme-color" content="#12404a">
   <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
   <link rel="preload" href="fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/estilos.css?v=2">
   <script type="module" src="js/menu.js"></script>
   <script type="module" src="js/pausa/pausa.js"></script>
 </head>
@@ -46,7 +46,7 @@
         </div>
         <p>Eliges día y hora. No pagas al reservar.<br>Lic. en Psicología Clínica, cédula profesional 15545634</p>
       </div>
-      <div class="foto">Retrato de Tracy<br>vertical, mirando a cámara</div>
+      <div class="foto"><svg aria-hidden="true" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><symbol id="paisaje" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><path fill="#ffc9ab" d="M0 0H400V500H0Z"/><path fill="#ffd9c4" d="M0 150C90 128 150 170 250 146S360 130 400 140V500H0Z"/><circle cx="258" cy="186" r="46" fill="#fff3e6"/><path fill="#8fb9b4" d="M0 290C50 262 80 262 110 226L146 176Q158 162 170 182L190 214Q206 226 222 206L236 190Q246 180 256 196C286 250 340 262 400 272V500H0Z"/><path fill="#dcebe5" opacity=".8" d="M0 300C80 270 170 316 260 292S360 286 400 300V500H0Z"/><path fill="#2b656c" d="M0 344C80 306 160 334 230 340S350 318 400 330V500H0Z"/><path fill="#1f5a63" d="M0 392C100 356 190 402 280 384S370 376 400 384V500H0Z"/></symbol><use href="#paisaje"/></svg><span>Aquí va el retrato de Tracy</span></div>
     </div>
     <svg class="niebla" aria-hidden="true" viewBox="0 0 1440 100" preserveAspectRatio="none"><path fill="#8fb9b4" d="M0 50C220 0 420 70 700 40S1200 10 1440 56V100H0Z"/><path fill="#dcebe5" d="M0 80C260 34 520 96 800 70S1240 50 1440 84V100H0Z"/></svg>
   </section>
@@ -54,61 +54,66 @@
   <section class="seccion ayuda" id="ayuda">
     <div class="ancho">
       <h2>¿Te suena alguna de estas frases?</h2>
-      <dl class="frases">
-        <div><dt>“Mi cabeza no para”</dt><dd>Ansiedad, preocupación constante, tensión que no se va aunque el día termine.</dd></div>
-        <div><dt>“Ya nada me entusiasma”</dt><dd>Ánimo bajo, cansancio, cosas que antes disfrutabas y ahora te cuestan.</dd></div>
-        <div><dt>“El trabajo me rebasa”</dt><dd>Estrés, límites difíciles de poner, la sensación de no desconectar nunca.</dd></div>
-        <div><dt>“Quiero estar mejor conmigo”</dt><dd>Cambios de vida, hábitos o formas de pensar que quieres entender y mover.</dd></div>
-      </dl>
-      <p>Si lo tuyo no está aquí, también puedes agendar. En la primera sesión vemos si puedo ayudarte o si te conviene otro tipo de atención.</p>
+      <ul class="frases">
+        <li class="hilo"><svg aria-hidden="true" viewBox="0 0 320 190"><path fill="none" stroke="#ffb38a" stroke-width="3" stroke-linecap="round" d="M-10 120C-3 120 18 122 30 122C42 121 30 120 62 116C93 111 211 91 219 94C227 96 123 136 110 131C97 126 121 60 143 63C164 66 243 147 240 150C236 154 133 98 121 85C110 72 159 64 172 73C185 81 213 138 199 134C185 131 87 55 88 54C89 54 188 123 203 131C219 138 202 111 182 99C161 86 77 51 80 56C82 61 182 131 195 130C209 129 172 52 160 48C147 44 106 95 118 107C130 119 230 131 231 121C233 111 143 42 128 45C112 49 120 138 139 141C157 145 239 77 238 69C237 61 144 78 131 91C118 104 149 154 161 148C172 143 213 63 201 61C188 59 90 130 87 136C83 141 160 104 179 92C197 80 215 54 198 64C181 74 79 152 78 153C77 153 177 72 192 66C208 60 181 110 171 117C160 124 118 117 128 105C138 93 229 39 232 45C235 50 140 128 145 137C150 147 236 110 262 104C287 97 284 97 296 96C307 95 326 97 332 98"/></svg><h3>“Mi cabeza no para”</h3><p>Ansiedad, preocupación constante, tensión que no se va aunque el día termine.</p></li>
+        <li class="sol"><svg aria-hidden="true" viewBox="0 0 320 190"><circle cx="160" cy="118" r="52" fill="#f6e3cf"/><path fill="#6fa19d" d="M0 118H320V190H0Z"/><g stroke="#f6e3cf" stroke-width="4" stroke-linecap="round" opacity=".75"><path d="M122 132h76M136 146h48M130 160h30M172 160h16M148 174h24"/></g><path fill="#5d918e" d="M0 118C50 100 92 104 128 118ZM214 118c30-20 70-22 106-12v12Z"/></svg><h3>“Ya nada me entusiasma”</h3><p>Ánimo bajo, cansancio, cosas que antes disfrutabas y ahora te cuestan.</p></li>
+        <li class="piedras"><svg aria-hidden="true" viewBox="0 0 320 190"><path fill="#f2946a" d="M0 172C80 160 240 160 320 172V190H0Z"/><path fill="#12404a" d="M88 172c-6-22 24-34 70-34s82 10 78 34Z"/><path fill="#2b656c" d="M112 138c-6-18 16-30 54-29s56 12 50 29Z"/><path fill="#1f5a63" d="M140 109c-8-14 10-27 42-26s44 14 36 27Z"/><path fill="#8fb9b4" d="M162 83c-7-13 8-24 32-22s34 13 26 24Z"/><path fill="#12404a" d="M189 61c-6-11 5-20 23-18s25 12 18 21Z"/><path fill="none" stroke="#12404a" stroke-width="3" stroke-linecap="round" d="M252 58c8 6 12 14 12 24M266 46c12 9 18 21 18 36"/></svg><h3>“El trabajo me rebasa”</h3><p>Estrés, límites difíciles de poner, la sensación de no desconectar nunca.</p></li>
+        <li class="brote"><svg aria-hidden="true" viewBox="0 0 320 190"><circle cx="236" cy="62" r="26" fill="#ffb38a"/><path fill="#2b656c" d="M0 158C70 130 130 136 180 148S280 158 320 142V190H0Z"/><g fill="none" stroke="#dcebe5" stroke-width="4" stroke-linecap="round"><path d="M150 152c2-30-4-62 6-104"/></g><path fill="#dcebe5" d="M156 50c-3-18 5-32 20-38 6 18-2 32-20 38Z"/><path fill="#8fb9b4" d="M152 84c-26 4-44-8-50-28 26-4 44 8 50 28Z"/><path fill="#dcebe5" d="M150 104c18-24 40-28 60-18-12 20-36 28-60 18Z"/><path fill="#ffb38a" d="M151 130c-22 0-36-10-40-26 22-2 36 8 40 26Z"/></svg><h3>“Quiero estar mejor conmigo”</h3><p>Cambios de vida, hábitos o formas de pensar que quieres entender y mover.</p></li>
+      </ul>
+      <p class="nota">Si lo tuyo no está aquí, también puedes agendar. En la primera sesión vemos si puedo ayudarte o si te conviene otro tipo de atención.</p>
     </div>
   </section>
 
-  <section class="seccion tracy" id="tracy">
+  <section class="seccion tracy ola" id="tracy">
     <div class="ancho">
-      <div class="foto">Tracy en su espacio de trabajo<br>luz natural, foto espontánea</div>
+      <div class="foto"><svg aria-hidden="true" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><use href="#paisaje"/></svg><span>Aquí va Tracy en su espacio de trabajo</span></div>
       <div class="texto">
         <h2>Quién te va a escuchar</h2>
-        <p>Trabajo con terapia cognitivo conductual: observamos juntos cómo se conectan lo que piensas, lo que sientes y lo que haces, y probamos cambios concretos entre una sesión y otra.</p>
+        <p>Trabajo con terapia cognitivo conductual: observamos juntos cómo se conectan tres cosas y probamos cambios concretos entre una sesión y otra.</p>
+        <ul class="ciclo"><li>Lo que piensas</li><li>Lo que sientes</li><li>Lo que haces</li></ul>
         <p>También he trabajado en recursos humanos, así que conozco de cerca lo que el trabajo puede mover en una persona.</p>
+      </div>
+      <div class="camino">
+        <h3>Mi formación y experiencia</h3>
         <ul class="estudios">
-          <li><strong>Licenciatura en Psicología Clínica</strong><span>Universidad Tecmilenio, 2020 a 2025</span></li>
-          <li><strong>Maestría en Psicología Clínica, en curso</strong><span>Enfoque en psicoterapia cognitivo conductual, Instituto Superior de Estudios Psicológicos</span></li>
-          <li><strong>Atención psicológica individual</strong><span>Bebest, Centro Cognitivo Conductual de Monterrey, 2024 a 2025</span></li>
-          <li><strong>Formación en ansiedad y estado de ánimo</strong><span>Terapia cognitivo conductual, CPCCM, 52 horas</span></li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11.500v5c3 2.500 9 2.500 12 0v-5M22 9v6"/></svg><strong>Licenciatura en Psicología Clínica</strong><span>Universidad Tecmilenio, 2020 a 2025</span></li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg><strong>Maestría en Psicología Clínica, en curso</strong><span>Enfoque en psicoterapia cognitivo conductual, Instituto Superior de Estudios Psicológicos</span></li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h12v8H9l-3 3v-3H4zM19 9h1.500v8H19v2.500L16.500 17H11"/></svg><strong>Atención psicológica individual</strong><span>Bebest, Centro Cognitivo Conductual de Monterrey, 2024 a 2025</span></li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V11M12 13C7 13 5 10 5 6c5 0 7 3 7 7zM12 16c0-4 2.500-7 7-7 0 4-2.500 7-7 7"/></svg><strong>Formación en ansiedad y estado de ánimo</strong><span>Terapia cognitivo conductual, CPCCM, 52 horas</span></li>
         </ul>
       </div>
     </div>
   </section>
 
-  <section class="seccion oscuro" id="sesion">
+  <section class="seccion oscuro sesion cerros" id="sesion">
     <div class="ancho">
       <h2>Así es la primera sesión</h2>
       <ol class="pasos">
-        <li><h3>Eliges tu horario</h3><p>Ves los espacios libres y tomas el que te acomode. Solo pedimos tu nombre y tu correo.</p></li>
-        <li><h3>Te llega el enlace</h3><p>Recibes por correo la confirmación y el enlace de la videollamada.</p></li>
-        <li><h3>Platicamos</h3><p>Me cuentas qué te trae, a tu ritmo. No necesitas preparar nada.</p></li>
-        <li><h3>Decidimos juntos</h3><p>Te digo cómo podríamos trabajar y tú decides si quieres continuar.</p></li>
+        <li><div class="dibujo"><svg aria-hidden="true" viewBox="0 0 120 120"><circle cx="60" cy="60" r="60" fill="#2b656c"/><rect x="28" y="34" width="64" height="56" rx="8" fill="#dcebe5"/><path fill="#ffb38a" d="M28 42a8 8 0 0 1 8-8h48a8 8 0 0 1 8 8v8H28Z"/><path stroke="#12404a" stroke-width="5" stroke-linecap="round" d="M44 28v12M76 28v12"/><g fill="#8fb9b4"><circle cx="42" cy="62" r="4"/><circle cx="60" cy="62" r="4"/><circle cx="78" cy="62" r="4"/><circle cx="42" cy="78" r="4"/><circle cx="78" cy="78" r="4"/></g><circle cx="60" cy="78" r="9" fill="#12404a"/><path fill="none" stroke="#fff" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" d="M56 78l3 3 5-6"/></svg></div><div><h3>Eliges tu horario</h3><p>Ves los espacios libres y tomas el que te acomode. Solo pedimos tu nombre y tu correo.</p></div></li>
+        <li><div class="dibujo"><svg aria-hidden="true" viewBox="0 0 120 120"><circle cx="60" cy="60" r="60" fill="#2b656c"/><rect x="24" y="40" width="72" height="50" rx="8" fill="#ffe9dd"/><path fill="none" stroke="#12404a" stroke-width="3.500" stroke-linejoin="round" d="M28 46l32 24 32-24"/><circle cx="90" cy="40" r="15" fill="#ffb38a"/><path fill="#12404a" d="M82 35h10v10H82zM93 38l5-3v10l-5-3z"/></svg></div><div><h3>Te llega el enlace</h3><p>Recibes por correo la confirmación y el enlace de la videollamada.</p></div></li>
+        <li><div class="dibujo"><svg aria-hidden="true" viewBox="0 0 120 120"><circle cx="60" cy="60" r="60" fill="#2b656c"/><path fill="#ffb38a" d="M26 34h44a8 8 0 0 1 8 8v18a8 8 0 0 1-8 8H46L34 78V68h-8a8 8 0 0 1-8-8V42a8 8 0 0 1 8-8Z"/><path fill="#dcebe5" d="M62 56h32a8 8 0 0 1 8 8v16a8 8 0 0 1-8 8h-4v10L78 88H62a8 8 0 0 1-8-8V64a8 8 0 0 1 8-8Z"/><path stroke="#12404a" stroke-width="3.500" stroke-linecap="round" d="M30 46h32M30 56h18M66 68h24M66 77h15"/></svg></div><div><h3>Platicamos</h3><p>Me cuentas qué te trae, a tu ritmo. No necesitas preparar nada.</p></div></li>
+        <li><div class="dibujo"><svg aria-hidden="true" viewBox="0 0 120 120"><circle cx="60" cy="60" r="60" fill="#2b656c"/><circle cx="84" cy="34" r="11" fill="#ffb38a"/><path fill="#8fb9b4" d="M8 90C30 60 40 70 54 50s22 18 36 14 22 20 22 26c-14 20-84 24-104 0Z"/><path fill="none" stroke="#fff3e6" stroke-width="7" stroke-linecap="round" d="M60 108C58 92 60 88 60 82M60 82C58 70 42 74 40 62M60 82c2-12 20-8 22-18"/></svg></div><div><h3>Decidimos juntos</h3><p>Te digo cómo podríamos trabajar y tú decides si quieres continuar.</p></div></li>
       </ol>
     </div>
   </section>
 
-  <section class="seccion agenda" id="agenda">
+  <section class="seccion agenda ola" id="agenda">
     <div class="ancho">
       <div class="texto">
         <h2>Precio y agenda</h2>
         <p>Reserva una sesión sin comprometerte a más.</p>
         <dl class="datos">
-          <div><dt>Precio por sesión</dt><dd><span class="falta">[PRECIO]</span></dd></div>
-          <div><dt>Duración</dt><dd><span class="falta">[MINUTOS]</span></dd></div>
-          <div><dt>Modalidad</dt><dd>En línea, por videollamada</dd></div>
-          <div><dt>Pago</dt><dd>Después de reservar, <span class="falta">[FORMA DE PAGO]</span></dd></div>
-          <div><dt>Cambios y cancelaciones</dt><dd><span class="falta">[POLÍTICA]</span></dd></div>
+          <div><dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18v10H3zM12 14.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5M6.500 12h.01M17.500 12h.01"/></svg>Precio por sesión</dt><dd><span class="falta">[PRECIO]</span></dd></div>
+          <div><dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M12 7v5l3.500 2"/></svg>Duración</dt><dd><span class="falta">[MINUTOS]</span></dd></div>
+          <div><dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h12v12H3zM15 10.500l6-3v9l-6-3"/></svg>Modalidad</dt><dd>En línea, por videollamada</dd></div>
+          <div><dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 10h18M7 14.500h4"/></svg>Pago</dt><dd>Después de reservar, <span class="falta">[FORMA DE PAGO]</span></dd></div>
+          <div><dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/></svg>Cambios y cancelaciones</dt><dd><span class="falta">[POLÍTICA]</span></dd></div>
         </dl>
         <p>Por tu privacidad, no te pedimos el motivo de consulta al reservar.</p>
       </div>
       <!-- Paso 3: aquí se conecta la agenda de Cal.com -->
       <div class="calendario">
+        <svg class="mes" aria-hidden="true" viewBox="0 0 280 150"><g fill="#dcebe5"><circle cx="100" cy="21" r="13"/><circle cx="140" cy="21" r="13"/><circle cx="180" cy="21" r="13"/><circle cx="220" cy="21" r="13"/><circle cx="260" cy="21" r="13"/><circle cx="20" cy="57" r="13"/><circle cx="60" cy="57" r="13"/><circle cx="100" cy="57" r="13"/><circle cx="180" cy="57" r="13"/><circle cx="220" cy="57" r="13"/><circle cx="260" cy="57" r="13"/><circle cx="20" cy="93" r="13"/><circle cx="100" cy="93" r="13"/><circle cx="140" cy="93" r="13"/><circle cx="220" cy="93" r="13"/><circle cx="260" cy="93" r="13"/><circle cx="20" cy="129" r="13"/><circle cx="60" cy="129" r="13"/><circle cx="100" cy="129" r="13"/><circle cx="140" cy="129" r="13"/><circle cx="180" cy="129" r="13"/><circle cx="220" cy="129" r="13"/></g><g fill="#ffb38a"><circle cx="140" cy="57" r="13"/><circle cx="60" cy="93" r="13"/><circle cx="180" cy="93" r="13"/></g></svg>
         <h3>Elige día y hora</h3>
         <p><span class="falta">[AGENDA EN LÍNEA]</span></p>
         <p>¿Prefieres escribir? <a href="#contacto">Manda un WhatsApp</a>.</p>
@@ -137,14 +142,14 @@
     </div>
   </section>
 
-  <section class="seccion dudas" id="dudas" aria-labelledby="titulo-dudas">
+  <section class="seccion dudas ola" id="dudas" aria-labelledby="titulo-dudas">
     <div class="ancho">
       <div class="lado">
         <h2 id="titulo-dudas">Antes de agendar</h2>
-        <div class="foto">Detalle del espacio de Tracy<br>horizontal, sin personas</div>
+        <div class="foto"><svg aria-hidden="true" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><use href="#paisaje"/></svg><span>Aquí va un detalle de su espacio</span></div>
       </div>
       <div>
-        <details><summary>¿Lo que hable es confidencial?</summary><p>Sí. La excepción es un riesgo grave para ti o para otra persona, o una obligación legal. Lo explico al inicio de la primera sesión.</p></details>
+        <details open><summary>¿Lo que hable es confidencial?</summary><p>Sí. La excepción es un riesgo grave para ti o para otra persona, o una obligación legal. Lo explico al inicio de la primera sesión.</p></details>
         <details><summary>¿Qué necesito para la sesión en línea?</summary><p>Internet estable, un lugar donde puedas hablar en privado y, si tienes, audífonos.</p></details>
         <details><summary>¿Cuántas sesiones voy a necesitar?</summary><p>Depende de lo que busques. Lo platicamos en la primera sesión y lo revisamos conforme avanzas.</p></details>
         <details><summary>¿Recetas medicamentos?</summary><p>No. Eso le corresponde a psiquiatría. Si creo que te conviene una valoración, te lo digo.</p></details>
@@ -154,7 +159,7 @@
   </section>
 </main>
 
-<footer class="pie oscuro" id="contacto">
+<footer class="pie oscuro cerros" id="contacto">
   <div class="ancho">
     <p class="crisis"><strong>Si estás en peligro o piensas hacerte daño, no esperes a una cita.</strong> Llama al <a href="tel:911">911</a> o a la Línea de la Vida, <a href="tel:8009112000">800 911 2000</a>: es gratuita y atiende las 24 horas.</p>
     <div class="columnas">
