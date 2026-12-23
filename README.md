@@ -1,4 +1,4 @@
-# Sitio de Tracy Segovia
+# Sitio de la Lic. Tracy Cárdenas
 
 Página estática en español: HTML, CSS y JavaScript, sin dependencias ni compilación.
 
