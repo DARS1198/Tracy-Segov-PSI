@@ -12,7 +12,7 @@
   <link rel="preload" href="fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/estilos.css">
   <script type="module" src="js/menu.js"></script>
-  <script type="module" src="js/vela.js"></script>
+  <script type="module" src="js/pausa/pausa.js"></script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Ir al contenido</a>
@@ -116,18 +116,24 @@
     </div>
   </section>
 
-  <section class="seccion oscuro pausa" id="pausa">
+  <section class="seccion oscuro pausa" id="pausa" data-escena="lago">
+    <img class="fija lago" src="img/pausa-lago.webp" alt="" width="1600" height="900" loading="lazy">
+    <img class="fija seda" src="img/pausa-humo.webp" alt="" width="1600" height="900" loading="lazy">
+    <canvas aria-hidden="true"></canvas>
+    <p class="fase" aria-live="polite"></p>
     <div class="ancho">
       <div class="texto">
         <h2>Quédate un minuto</h2>
-        <p>Acerca el cursor o el dedo al humo y muévelo despacio. Si quieres, respira con la vela: inhala mientras la luz crece y exhala mientras baja.</p>
-        <div class="acciones">
-          <button class="boton linea" id="respirar" type="button">Respirar con la vela</button>
-          <button class="boton linea" id="apagar" type="button">Apagar la vela</button>
+        <p class="indicacion">Toca el agua o mueve el humo, despacio. Con “Respirar”, inhala mientras la luz crece y exhala mientras baja.</p>
+        <div class="escenas" role="group" aria-label="Elige un paisaje">
+          <button type="button" data-escena="lago" aria-pressed="true">Lago al amanecer</button>
+          <button type="button" data-escena="seda" aria-pressed="false">Humo de seda</button>
         </div>
-        <p class="fase" aria-live="polite"></p>
+        <div class="acciones">
+          <button class="boton" id="respirar" type="button">Respirar</button>
+          <button class="boton linea" id="pausar" type="button">Pausar</button>
+        </div>
       </div>
-      <canvas class="vela" role="img" aria-label="Vela encendida cuyo humo se mueve con el cursor"></canvas>
     </div>
   </section>
 

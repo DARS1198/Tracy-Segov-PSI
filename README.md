@@ -7,7 +7,8 @@ Para verla en tu computadora: `python3 -m http.server 8000` y abre `http://local
 - `index.html`: página principal
 - `privacidad.html`: aviso de privacidad (borrador)
 - `css/estilos.css`: colores, formas y tipografía
-- `js/vela.js`: vela, humo y respiración guiada
+- `js/pausa/`: sección de relajación (`pausa.js` controla; `lago.js` y `seda.js` son las escenas; `gl.js` y `fluido.js`, la base WebGL2)
+- `img/pausa-*.webp`: imagen fija de cada escena, mientras carga o si no hay WebGL2
 
 ## Antes de publicar
 

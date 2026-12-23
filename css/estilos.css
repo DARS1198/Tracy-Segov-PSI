@@ -120,11 +120,27 @@ img.foto { padding: 0; height: auto; }
 @media (min-width: 860px) { .agenda .ancho { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); } }
 
 /* Pausa */
-.pausa .ancho { gap: 32px 64px; align-items: center; }
-.pausa .texto { display: grid; gap: 22px; justify-items: start; }
-.fase { min-height: 44px; color: var(--amanecer); font-size: 42px; font-family: var(--titulos); font-weight: 600; line-height: 1.2; }
-.vela { display: block; width: 100%; height: 560px; touch-action: pan-y; mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent), linear-gradient(transparent, #000 18%, #000 90%, transparent); mask-composite: intersect; }
-@media (min-width: 860px) { .pausa .ancho { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); } }
+.pausa { position: relative; display: grid; align-items: end; min-height: min(94svh, 900px); overflow: hidden; isolation: isolate; }
+@media (max-width: 480px) { .pausa { min-height: max(94svh, 780px); } }
+.pausa :is(.fija, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pausa .fija { visibility: hidden; }
+.pausa[data-escena="lago"] .fija.lago, .pausa[data-escena="seda"] .fija.seda { visibility: visible; }
+.pausa canvas { opacity: 0; touch-action: pan-y; }
+.pausa.viva canvas { opacity: 1; transition: opacity 1.4s; }
+.pausa .texto { position: relative; }
+.pausa .texto::before { content: ""; position: absolute; z-index: -1; inset: -90px -100vw -200px; pointer-events: none; background: linear-gradient(transparent, rgb(5 28 34 / .56) 100px, rgb(5 28 34 / .74) 170px, rgb(5 28 34 / .88)); }
+@media (min-width: 860px) { .pausa .texto::before { display: none; } .pausa::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(760px 620px at 12% 100%, rgb(5 28 34 / .88), rgb(5 28 34 / .74) 45%, transparent); } }
+.pausa .ancho { position: relative; width: 100%; z-index: 1; pointer-events: none; }
+.pausa .texto { display: grid; gap: 18px; justify-items: start; max-width: 460px; }
+.pausa .texto p { color: #fff; }
+.pausa button { pointer-events: auto; }
+.escenas { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.escenas button { min-height: 44px; padding: 0; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--claro); font: inherit; cursor: pointer; }
+.escenas button[aria-pressed="true"] { border-color: var(--amanecer); color: #fff; font-weight: 700; }
+.pausa .linea { background: rgb(9 40 47 / .7); }
+.fase { position: absolute; z-index: 1; inset: 15% 0 auto; margin: 0; color: #fff; font: 600 clamp(48px, 8vw, 92px)/1.1 var(--titulos); text-align: center; text-shadow: 0 2px 28px rgb(5 28 34 / .65); pointer-events: none; }
+.pausa.quieta :is(canvas, .acciones, .indicacion) { display: none; }
+@media (prefers-reduced-motion: reduce) { .pausa.viva canvas { transition: none; } }
 
 /* Dudas */
 .dudas .ancho { gap: 36px 72px; }
