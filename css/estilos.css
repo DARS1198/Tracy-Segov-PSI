@@ -53,16 +53,20 @@ img.foto { padding: 0; height: auto; }
 /* Barra */
 .barra { position: sticky; top: 0; z-index: 2; background: var(--noche); color: var(--claro); padding: 0 var(--margen); }
 .barra .ancho { display: flex; align-items: center; gap: 12px clamp(10px, 3vw, 26px); min-height: 64px; }
-.marca { margin-right: auto; color: #fff; font-size: clamp(20px, 5.6vw, 24px); white-space: nowrap; font-weight: 800; text-decoration: none; line-height: 44px; }
+.marca { color: #fff; font-size: clamp(20px, 5.6vw, 24px); white-space: nowrap; font-weight: 800; text-decoration: none; line-height: 44px; }
 @media (max-width: 359px) { .marca span { display: none; } }
+.oficio { display: none; font-size: 17px; }
+@media (min-width: 1200px) { .oficio { display: block; } }
+.menu-boton { margin-left: auto; }
 .barra .boton { min-height: 44px; padding: 0 18px; font-size: 17px; }
 .menu-boton { min-height: 44px; padding: 0 8px; border: 0; background: none; color: #fff; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 5px; }
+@media (max-width: 400px) { .barra .boton { padding: 0 12px; } .menu-boton { padding: 0 4px; } }
 .menu { inset: 64px 0 auto 0; width: 100%; margin: 0; padding: 8px var(--margen) 20px; border: 0; background: var(--sierra); color: #fff; }
 .menu a { display: flex; align-items: center; min-height: 48px; text-decoration: none; font-size: 20px; }
 .menu a:hover { text-decoration: underline; }
 @media (min-width: 960px) {
   .menu-boton { display: none; }
-  .menu { display: flex; gap: 22px; position: static; width: auto; padding: 0; background: none; color: var(--claro); }
+  .menu { display: flex; gap: 22px; position: static; width: auto; margin-left: auto; padding: 0; background: none; color: var(--claro); }
   .menu a { font-size: 17px; }
 }
 
@@ -139,6 +143,7 @@ details p { padding: 2px 0 18px 26px; color: var(--tinta-suave); }
 .columnas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 32px 72px; }
 
 /* Aviso de privacidad */
+.marca + .boton { margin-left: auto; }
 .aviso .ancho { max-width: 760px; gap: 20px; }
 .aviso h1 { font-size: clamp(36px, 5vw, 54px); line-height: 1.05; }
 .aviso h2 { margin-top: 20px; font-size: 28px; }
