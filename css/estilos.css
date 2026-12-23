@@ -37,7 +37,7 @@ a { color: inherit; text-underline-offset: 5px; }
 .saltar:focus { top: 12px; }
 .ancho { max-width: 1180px; margin: 0 auto; }
 .seccion { padding: var(--aire) var(--margen); }
-.seccion > .ancho { display: grid; gap: 44px; }
+.seccion > .ancho { display: grid; grid-template-columns: minmax(0, 1fr); gap: 44px; }
 .oscuro { background: var(--noche); color: var(--claro); }
 .oscuro :is(h1, h2, h3, strong) { color: #fff; }
 .boton { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 30px; border: 0; border-radius: var(--boton); background: var(--amanecer); color: var(--tinta); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
