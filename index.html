@@ -10,9 +10,9 @@
   <meta name="theme-color" content="#12404a">
   <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
   <link rel="preload" href="fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/estilos.css?v=2">
+  <link rel="stylesheet" href="css/estilos.css?v=3">
   <script type="module" src="js/menu.js"></script>
-  <script type="module" src="js/pausa/pausa.js"></script>
+  <script type="module" src="js/pausa/pausa.js?v=2"></script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Ir al contenido</a>
@@ -46,7 +46,7 @@
         </div>
         <p>Eliges día y hora. No pagas al reservar.<br>Lic. en Psicología Clínica, cédula profesional 15545634</p>
       </div>
-      <div class="foto"><svg aria-hidden="true" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><symbol id="paisaje" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><path fill="#ffc9ab" d="M0 0H400V500H0Z"/><path fill="#ffd9c4" d="M0 150C90 128 150 170 250 146S360 130 400 140V500H0Z"/><circle cx="258" cy="186" r="46" fill="#fff3e6"/><path fill="#8fb9b4" d="M0 290C50 262 80 262 110 226L146 176Q158 162 170 182L190 214Q206 226 222 206L236 190Q246 180 256 196C286 250 340 262 400 272V500H0Z"/><path fill="#dcebe5" opacity=".8" d="M0 300C80 270 170 316 260 292S360 286 400 300V500H0Z"/><path fill="#2b656c" d="M0 344C80 306 160 334 230 340S350 318 400 330V500H0Z"/><path fill="#1f5a63" d="M0 392C100 356 190 402 280 384S370 376 400 384V500H0Z"/></symbol><use href="#paisaje"/></svg><span>Aquí va el retrato de Tracy</span></div>
+      <img class="foto" src="img/tracy-retrato.webp" alt="Tracy Cárdenas, sonriendo, con blusa azul" width="712" height="890" fetchpriority="high">
     </div>
     <svg class="niebla" aria-hidden="true" viewBox="0 0 1440 100" preserveAspectRatio="none"><path fill="#8fb9b4" d="M0 50C220 0 420 70 700 40S1200 10 1440 56V100H0Z"/><path fill="#dcebe5" d="M0 80C260 34 520 96 800 70S1240 50 1440 84V100H0Z"/></svg>
   </section>
@@ -66,7 +66,7 @@
 
   <section class="seccion tracy ola" id="tracy">
     <div class="ancho">
-      <div class="foto"><svg aria-hidden="true" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><use href="#paisaje"/></svg><span>Aquí va Tracy en su espacio de trabajo</span></div>
+      <img class="foto" src="img/tracy-sentada.webp" alt="Tracy Cárdenas sentada en un sillón" width="1206" height="1600" loading="lazy">
       <div class="texto">
         <h2>Quién te va a escuchar</h2>
         <p>Trabajo con terapia cognitivo conductual: observamos juntos cómo se conectan tres cosas y probamos cambios concretos entre una sesión y otra.</p>
@@ -122,21 +122,26 @@
   </section>
 
   <section class="seccion oscuro pausa" id="pausa" data-escena="lago">
-    <img class="fija lago" src="img/pausa-lago.webp" alt="" width="1600" height="900" loading="lazy">
-    <img class="fija seda" src="img/pausa-humo.webp" alt="" width="1600" height="900" loading="lazy">
-    <canvas aria-hidden="true"></canvas>
-    <p class="fase" aria-live="polite"></p>
-    <div class="ancho">
-      <div class="texto">
-        <h2>Quédate un minuto</h2>
-        <p class="indicacion">Toca el agua o mueve el humo, despacio. Con “Respirar”, inhala mientras la luz crece y exhala mientras baja.</p>
-        <div class="escenas" role="group" aria-label="Elige un paisaje">
-          <button type="button" data-escena="lago" aria-pressed="true">Lago al amanecer</button>
-          <button type="button" data-escena="seda" aria-pressed="false">Humo de seda</button>
-        </div>
-        <div class="acciones">
-          <button class="boton" id="respirar" type="button">Respirar</button>
-          <button class="boton linea" id="pausar" type="button">Pausar</button>
+    <div class="marco">
+      <img class="fija lago" src="img/pausa-lago.webp" alt="" width="1600" height="900" loading="lazy">
+      <img class="fija seda" src="img/pausa-humo.webp" alt="" width="1600" height="900" loading="lazy">
+      <canvas aria-hidden="true"></canvas>
+      <p class="fase" aria-live="polite"></p>
+      <p class="pista" aria-hidden="true"><span class="lago">Pasa el dedo por el agua</span><span class="seda">Pasa el dedo por el humo</span></p>
+      <button class="boton linea" id="salir" type="button">Salir</button>
+      <div class="ancho">
+        <div class="texto">
+          <h2>Quédate un minuto</h2>
+          <p class="indicacion"><span class="tactil">Abre el paisaje para tocar el agua o mover el humo con el dedo, y respirar a su ritmo.</span><span class="raton">Mueve el agua o el humo con el cursor, despacio. Con “Respirar”, inhala mientras la luz crece y exhala mientras baja.</span></p>
+          <div class="escenas" role="group" aria-label="Elige un paisaje">
+            <button type="button" data-escena="lago" aria-pressed="true">Lago al amanecer</button>
+            <button type="button" data-escena="seda" aria-pressed="false">Humo de seda</button>
+          </div>
+          <div class="acciones">
+            <button class="boton" id="entrar" type="button">Abrir el paisaje</button>
+            <button class="boton" id="respirar" type="button">Respirar</button>
+            <button class="boton linea" id="pausar" type="button">Pausar</button>
+          </div>
         </div>
       </div>
     </div>
@@ -146,7 +151,7 @@
     <div class="ancho">
       <div class="lado">
         <h2 id="titulo-dudas">Antes de agendar</h2>
-        <div class="foto"><svg aria-hidden="true" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><use href="#paisaje"/></svg><span>Aquí va un detalle de su espacio</span></div>
+        <div class="foto"><svg aria-hidden="true" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><path fill="#ffc9ab" d="M0 0H400V500H0Z"/><path fill="#ffd9c4" d="M0 150C90 128 150 170 250 146S360 130 400 140V500H0Z"/><circle cx="258" cy="186" r="46" fill="#fff3e6"/><path fill="#8fb9b4" d="M0 290C50 262 80 262 110 226L146 176Q158 162 170 182L190 214Q206 226 222 206L236 190Q246 180 256 196C286 250 340 262 400 272V500H0Z"/><path fill="#dcebe5" opacity=".8" d="M0 300C80 270 170 316 260 292S360 286 400 300V500H0Z"/><path fill="#2b656c" d="M0 344C80 306 160 334 230 340S350 318 400 330V500H0Z"/><path fill="#1f5a63" d="M0 392C100 356 190 402 280 384S370 376 400 384V500H0Z"/></svg><span>Aquí va un detalle de su espacio</span></div>
       </div>
       <div>
         <details open><summary>¿Lo que hable es confidencial?</summary><p>Sí. La excepción es un riesgo grave para ti o para otra persona, o una obligación legal. Lo explico al inicio de la primera sesión.</p></details>

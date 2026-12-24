@@ -79,6 +79,9 @@ export class GL {
   }
 }
 
+// Distancia a un tramo: el trazo queda continuo aunque el dedo vaya rápido
+export const TRAMO = `float tramo(vec2 p,vec2 a,vec2 b,vec2 k){ vec2 q=(p-a)*k,l=(b-a)*k; return length(q-l*clamp(dot(q,l)/max(dot(l,l),1e-9),0.,1.)); }`;
+
 // Curva de película: evita que el sol y los brillos se quemen
 export const TONO = `
 vec3 tono(vec3 x){ x*=.82; x=(x*(2.51*x+.03))/(x*(2.43*x+.59)+.14); return pow(clamp(x,0.,1.),vec3(1./2.2)); }`;

@@ -1,8 +1,9 @@
 // Lago al amanecer. Las montañas se trazan en 3D una sola vez, al cargar; cada cuadro
 // calcula cielo, luz, neblina y agua sobre ese relieve.
-import { RUIDO, TONO } from './gl.js';
+import { RUIDO, TONO, TRAMO } from './gl.js?v=2';
 
-const F = 1.6, HZ = -0.04, ALTO = 0.36; // encuadre: escala, altura del horizonte y alto del relieve
+const F = 1.6, ALTO = 0.36; // encuadre: escala y alto del relieve
+const LADO = 12, Z0 = 0.9; // zona del lago que ondea: tamaño y distancia a la cámara
 const COMUN = `${RUIDO}
 uniform float t,br,asp,ox; uniform vec2 res;
 vec2 sol(){ return vec2(mix(.10,.20,smoothstep(.55,1.4,asp)),.098+.088*br); }
@@ -59,8 +60,8 @@ vec4 muestra(vec2 p){
 void main(){ vec4 s=vec4(0); for(int i=0;i<4;i++){ vec2 j=vec2(float(i&1),float(i>>1))*.5-.25; vec2 f=uv+j/res; vec4 m=muestra(vec2((f.x*2.-1.)*asp/${F},f.y*${ALTO})); s+=m; } o=vec4(s.rgb/max(s.a,1.),s.a*.25); }`;
 
 const CIELO = `${COMUN}
-uniform sampler2D R,N; uniform float top;
-vec4 rel(vec2 p){ if(p.y>${ALTO}||p.y<0.) return vec4(0); return textureLod(R,vec2(p.x*${F}/asp*.5+.5,p.y/${ALTO}),0.); }
+uniform sampler2D R,N; uniform float top,rasp;
+vec4 rel(vec2 p){ if(p.y>${ALTO}||p.y<0.) return vec4(0); return textureLod(R,vec2(p.x*${F}/rasp*.5+.5,p.y/${ALTO}),0.); }
 float nube(vec2 c){ vec2 w=vec2(fbm(c*.55+t*.006),fbm(c*.55+vec2(5.2,1.3))); return fbm(c*vec2(.75,1.25)+w*1.5+vec2(t*.012,0.)); }
 void main(){
   vec2 p=vec2((uv.x*2.-1.)*asp/${F},uv.y*top),S=sol(); vec3 LS=luzSol(); float d=length(p-S),e=p.y;
@@ -88,14 +89,14 @@ void main(){
 }`;
 
 const AGUA = `${COMUN}${TONO}
-uniform sampler2D E,A,N; uniform float top,niv;
+uniform sampler2D E,A,N; uniform float top,niv,hz;
 vec3 g2(vec2 p){ vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f),du=6.*f*(1.-f); float a=hash(i),b=hash(i+vec2(1,0)),c=hash(i+vec2(0,1)),d=hash(i+vec2(1,1)); return vec3(a+(b-a)*u.x+(c-a)*u.y+(a-b-c+d)*u.x*u.y,du*(vec2(b-a,c-a)+(a-b-c+d)*u.yx)); }
 vec3 ver(vec2 p,float l){ return textureLod(E,vec2(p.x*${F}/asp*.5+.5,p.y/top),l).rgb; }
 void main(){
-  vec2 q=(gl_FragCoord.xy*2.-res)/res.y,p=vec2(q.x,q.y-(${HZ}))/${F}; vec3 c; vec2 S=sol();
+  vec2 q=(gl_FragCoord.xy*2.-res)/res.y,p=vec2(q.x,q.y-hz)/${F}; vec3 c; vec2 S=sol();
   if(p.y>=0.) c=ver(p,0.);
   else {
-    float z=1./max(-p.y,.0012); vec2 w=vec2(p.x*z,z),a=vec2(w.x/12.+.5,(w.y-1.5)/12.),k=vec2(1.5/512.,0),gr=vec2(0);
+    float z=1./max(-p.y,.0012); vec2 w=vec2(p.x*z,z),a=vec2(w.x/${LADO.toFixed(1)}+.5,(w.y-${Z0.toFixed(2)})/${LADO.toFixed(1)}),k=vec2(1.5/512.,0),gr=vec2(0);
     if(a.y<1.&&abs(a.x-.5)<.5) gr=vec2(texture(A,a+k.xy).x-texture(A,a-k.xy).x,texture(A,a+k.yx).x-texture(A,a-k.yx).x)*1.05*smoothstep(1.,.65,a.y);
     // Oleaje: cinco escalas; la brisa llega en rachas y deja zonas como espejo
     float racha=.30+.95*smoothstep(.34,.72,fbm(w*vec2(.16,.10)+t*.02)); vec2 u=w*vec2(1.,1.7); float fr=.9,am=.036; mat2 M=mat2(.80,.60,-.60,.80); vec2 og=vec2(0); mat2 Q=mat2(1.);
@@ -106,6 +107,8 @@ void main(){
     vec3 re=ver(rp,rug)*.40+ver(rp+vec2(0,est),rug)*.24+ver(vec2(rp.x,abs(rp.y-est)),rug)*.24+ver(rp+vec2(0,est*2.6),rug+.7)*.12; re=min(re,vec3(5.));
     float f=.03+.97*pow(1.-clamp(dot(-rd,n),0.,1.),4.2); vec3 hondo=mix(vec3(.004,.030,.040),vec3(.020,.095,.105),.5+.5*fbm(w*.6))*(.65+.5*br); c=mix(hondo,re*vec3(.86,.94,.95),clamp(f*1.05,0.,1.));
     float de=pow(max(0.,1.-length((rp-S)*vec2(1.,.42))*3.1),9.); float ch=smoothstep(.62,.95,g2(w*vec2(9.,15.)+t*vec2(.5,1.1)).x)*exp(-z*.05); c+=luzSol()*de*(.35+3.2*ch)*(.35+br);
+    // Estela: destellos cálidos por donde pasó el dedo
+    if(a.y<1.&&a.y>0.&&abs(a.x-.5)<.5){ float es=texture(A,a).z; es*=smoothstep(1.,.8,a.y); float ce=smoothstep(.45,.95,g2(w*vec2(13.,20.)/(.6+z*.16)+t*vec2(.7,1.5)).x); c+=mix(luzSol(),vec3(1.,.86,.68),.55)*es*(.13+.75*ce+clamp(length(gr)*1.2,0.,.5)); }
     // Neblina rasante
     float ab=1.-clamp(textureLod(N,vec2(uv.x,.5+.5*p.y/top),0.).x,0.,.92); vec2 m=vec2(w.x*.22+t*.02,log(z)*2.2-t*.015); float ne=smoothstep(.25,.85,fbm(m*1.6+fbm(m*2.3)))*smoothstep(4.,26.,z)*.85+smoothstep(26.,120.,z)*.35; c=mix(c,aire(vec2(p.x,.01))*1.12,clamp(ne*ab,0.,.92));
   }
@@ -113,47 +116,60 @@ void main(){
 }`;
 
 export function lago(g) {
-  const { gl } = g, N = 512, LADO = 12, Z0 = 1.5, TOP = (1 - HZ) / F, FRANJAS = 24;
+  const { gl } = g, N = 512, FRANJAS = 24;
   const agua = g.doble(N, N), claro = g.doble(128, 128);
   const pRel = g.programa(RELIEVE), pCielo = g.programa(CIELO), pAgua = g.programa(AGUA);
-  const onda = g.programa(`uniform sampler2D A; uniform vec4 g; void main(){ vec2 p=vec2(1./${N}.); vec4 c=texture(A,uv);
+  const onda = g.programa(`${TRAMO} uniform sampler2D A; uniform vec4 g; uniform vec2 g0; uniform float es; void main(){ vec2 p=vec2(1./${N}.); vec4 c=texture(A,uv);
     float s=texture(A,uv+vec2(p.x,0)).x+texture(A,uv-vec2(p.x,0)).x+texture(A,uv+vec2(0,p.y)).x+texture(A,uv-vec2(0,p.y)).x;
     float h=(c.x*2.-c.y)+.24*(s-4.*c.x); h*=.9945; vec2 b=smoothstep(vec2(0),vec2(.05),uv)*smoothstep(vec2(0),vec2(.05),1.-uv); h*=mix(.9,1.,b.x*b.y);
-    float d=length(uv-g.xy)/g.z; h+=g.w*(1.-d*d)*exp(-d*d); o=vec4(h,c.x*mix(.9,1.,b.x*b.y),0,1); }`);
-  const aparta = g.programa(`uniform sampler2D D; uniform vec4 g; uniform float asp,dt; void main(){ vec2 k=vec2(1./128.); float v=(texture(D,uv).x*2.+texture(D,uv+vec2(k.x,0)).x+texture(D,uv-vec2(k.x,0)).x+texture(D,uv+vec2(0,k.y)).x+texture(D,uv-vec2(0,k.y)).x)/6.; vec2 d=(uv-g.xy)*vec2(asp,1.8); o=vec4(min(1.2,v*(1.-.42*dt)+g.w*exp(-dot(d,d)/(g.z*g.z))),0,0,1); }`);
-  let rel = null, relAsp = 0, franja = 0, esc = null, resto = 0, gota = 1, px = 0.5, py = 0.2;
-  const ondear = (x, y, r, f) => { g.pasar(onda, agua.b, { A: agua.a, g: [x, y, r, f] }); agua.cambiar(); };
+    float d=tramo(uv,g0,g.xy,vec2(1.))/g.z,k=exp(-d*d); h+=g.w*(1.-d*d)*k; h=clamp(h,-1.2,1.2);
+    float e=(c.z*2.+texture(A,uv+vec2(p.x,0)).z+texture(A,uv-vec2(p.x,0)).z+texture(A,uv+vec2(0,p.y)).z+texture(A,uv-vec2(0,p.y)).z)/6.; o=vec4(h,c.x*mix(.9,1.,b.x*b.y),max(e*.988,es*k),1); }`);
+  const aparta = g.programa(`${TRAMO} uniform sampler2D D; uniform vec4 g; uniform vec2 g0; uniform float asp,dt; void main(){ vec2 k=vec2(1./128.); float v=(texture(D,uv).x*2.+texture(D,uv+vec2(k.x,0)).x+texture(D,uv-vec2(k.x,0)).x+texture(D,uv+vec2(0,k.y)).x+texture(D,uv-vec2(0,k.y)).x)/6.; float d=tramo(uv,g0,g.xy,vec2(asp,1.8))/g.z; o=vec4(min(1.2,v*(1.-.42*dt)+g.w*exp(-d*d)),0,0,1); }`);
+  let rel = null, nuevo = null, franja = 0, esc = null, resto = 0, gota = 1;
+  const cima = (e) => (1 - e.hz) / F;
+  const ondear = (a, b, r, f, es) => { g.pasar(onda, agua.b, { A: agua.a, g0: a, g: [...b, r, f], es }); agua.cambiar(); };
   const encuadre = (e) => { const k = Math.min(1, Math.max(0, (e.asp - 0.55) / 0.8)); return -0.17 * (1 - k * k * (3 - 2 * k)); };
-  const aAgua = (e, x, y) => { const p = [(x * 2 - 1) * e.asp / F, (y * 2 - 1 - HZ) / F]; if (p[1] > -0.06) return null; const z = -1 / p[1]; return [p[0] * z / LADO + 0.5, (z - Z0) / LADO]; };
+  // Pasa un punto de la pantalla al plano del agua: [x, y, distancia]
+  const aAgua = (e, [x, y]) => { const p = (y * 2 - 1 - e.hz) / F; if (p > -0.075) return null; const z = -1 / p; return [(x * 2 - 1) * e.asp / F * z / LADO + 0.5, (z - Z0) / LADO, z]; };
   const medir = (e) => {
-    const w = gl.drawingBufferWidth, h = gl.drawingBufferHeight, alto = Math.round(h * F * TOP / 2);
+    const w = gl.drawingBufferWidth, h = gl.drawingBufferHeight, alto = Math.round(h * F * cima(e) / 2);
     if (!esc || esc.w !== w || esc.h !== alto) { if (esc) g.borrar(esc); esc = g.textura(w, alto); g.conNiveles(esc); }
-    // El relieve solo se vuelve a trazar si cambia la forma de la pantalla
-    if (!rel || Math.abs(relAsp - e.asp) > 0.02) { if (rel) g.borrar(rel); rel = g.textura(w, Math.round(h * F * ALTO / 2)); relAsp = e.asp; franja = 0; }
+    // El relieve solo se vuelve a trazar si cambia la forma de la pantalla; mientras, se sigue viendo el anterior
+    if (Math.abs((nuevo ?? rel)?.asp - e.asp) <= 0.02) return;
+    if (nuevo) g.borrar(nuevo);
+    nuevo = Object.assign(g.textura(w, Math.round(h * F * ALTO / 2)), { asp: e.asp, ox: encuadre(e) }); franja = 0;
   };
   // Traza el relieve por franjas para no congelar la página
-  const trazar = (e, n) => {
+  const trazar = (n) => {
+    if (!nuevo) return;
     gl.enable(gl.SCISSOR_TEST);
-    for (; n > 0 && franja < FRANJAS; n--, franja++) { const x0 = Math.floor(rel.w * franja / FRANJAS), x1 = Math.floor(rel.w * (franja + 1) / FRANJAS); gl.scissor(x0, 0, x1 - x0, rel.h); g.pasar(pRel, rel, { asp: relAsp, ox: encuadre(e), res: [rel.w, rel.h] }); }
+    for (; n > 0 && franja < FRANJAS; n--, franja++) { const x0 = Math.floor(nuevo.w * franja / FRANJAS), x1 = Math.floor(nuevo.w * (franja + 1) / FRANJAS); gl.scissor(x0, 0, x1 - x0, nuevo.h); g.pasar(pRel, nuevo, { asp: nuevo.asp, ox: nuevo.ox, res: [nuevo.w, nuevo.h] }); }
     gl.disable(gl.SCISSOR_TEST);
+    if (franja === FRANJAS) { if (rel) g.borrar(rel); rel = nuevo; nuevo = null; }
   };
   const simular = (e, dt) => {
-    let f = 0, r = 0.013; const d = e.dentro && aAgua(e, e.x, e.y), v = Math.hypot(e.dx * e.asp, e.dy);
-    if (d && (v > 0.0004 || e.toque)) { [px, py] = d; f = e.toque ? -0.62 : -Math.min(0.15, 0.03 + v * 2.6); r = e.toque ? 0.017 : 0.0105; }
-    e.toque = false; gota -= dt;
-    if (!f && gota < 0) { gota = e.resp ? 2.5 : 2 + Math.random() * 2.5; [px, py] = aAgua(e, 0.15 + Math.random() * 0.7, 0.08 + Math.random() * 0.25); f = -0.26; r = 0.012; }
-    resto += dt * 80; if (f && resto < 1) resto = 1;
-    while (resto >= 1) { ondear(px, py, r, f); f = 0; resto--; }
-    const alto = (e.y * 2 - 1 - HZ) / F / TOP; // -1..1, con el horizonte en 0
-    g.pasar(aparta, claro.b, { D: claro.a, asp: e.asp, dt, g: [e.x, 0.5 + 0.5 * alto, 0.085, e.dentro ? Math.min(0.34, v * 7) : 0] }); claro.cambiar();
+    // Cada tramo del dedo hunde el agua y deja estela; el grosor se ve igual cerca que lejos
+    let pasos = 0;
+    for (const { de, a, toque } of e.trazos) {
+      const p = aAgua(e, a), q = aAgua(e, de) ?? p, v = Math.hypot((a[0] - de[0]) * e.asp, a[1] - de[1]);
+      if (p) { ondear(q.slice(0, 2), p.slice(0, 2), Math.max(0.0068, 0.0034 * p[2]) * (toque ? 1.5 : 1), toque ? -0.55 : -Math.min(0.2, 0.05 + v * 2.4), toque ? 0.7 : 1); pasos++; }
+      const alto = (y) => 0.5 + 0.5 * (y * 2 - 1 - e.hz) / F / cima(e); // 0.5 es el horizonte
+      g.pasar(aparta, claro.b, { D: claro.a, asp: e.asp, dt: 0, g0: [de[0], alto(de[1])], g: [a[0], alto(a[1]), 0.085, Math.min(0.34, v * 7)] }); claro.cambiar();
+    }
+    if (e.trazos.length) gota = 2.5; else gota -= dt;
+    if (gota < 0) { gota = e.resp ? 2.5 : 2 + Math.random() * 2.5; const p = aAgua(e, [0.15 + Math.random() * 0.7, 0.08 + Math.random() * 0.3]); if (p) { ondear(p.slice(0, 2), p.slice(0, 2), 0.012, -0.26, 0); pasos++; } }
+    resto = Math.max(-2, resto + dt * 80 - pasos);
+    while (resto >= 1) { ondear([0, 0], [0, 0], 0.01, 0, 0); resto--; }
+    g.pasar(aparta, claro.b, { D: claro.a, asp: e.asp, dt, g0: [0, 0], g: [0, 0, 0.1, 0] }); claro.cambiar();
   };
   return {
     previo: 50, medir, simular,
-    listo: () => franja >= FRANJAS,
-    preparar: (e, n) => trazar(e, n),
+    listo: () => !!rel,
+    preparar: trazar,
     cuadro(e, dt) {
+      trazar(2);
       simular(e, dt);
-      const u = { t: e.t + 40, br: e.br, asp: e.asp, ox: encuadre(e), top: TOP, N: claro.a };
+      const u = { t: e.t + 40, br: e.br, asp: e.asp, ox: rel.ox, rasp: rel.asp, top: cima(e), hz: e.hz, N: claro.a };
       g.pasar(pCielo, esc, { ...u, R: rel, res: [esc.w, esc.h] }); g.conNiveles(esc);
       g.pasar(pAgua, null, { ...u, E: esc, A: agua.a, niv: Math.log2(esc.h / 420), res: [gl.drawingBufferWidth, gl.drawingBufferHeight] });
     },

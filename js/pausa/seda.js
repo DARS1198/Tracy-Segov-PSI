@@ -1,7 +1,7 @@
 // Humo de seda. Cada velo es una lámina en 3D que se pliega; donde la lámina queda de canto
 // se acumula humo y aparece un borde brillante, como en las fotografías de humo real.
-import { RUIDO, TONO } from './gl.js';
-import { Fluido } from './fluido.js';
+import { RUIDO, TONO } from './gl.js?v=2';
+import { Fluido } from './fluido.js?v=2';
 
 const VELOS = 8;
 const LAMINA = `
@@ -43,25 +43,35 @@ void main(){
   float fondo=mix(.55,1.15,smoothstep(-.22,.22,pos.z));
   o=vec4((c*luz*1.25+mix(vec3(1.,.88,.76),c,.3)*br1*.55)*dens*(1.+he)*vaho*orilla*fondo*.128*(.82+.42*br),1.);
 }`;
-const FINAL = `${RUIDO}${TONO} uniform sampler2D D; uniform vec2 res; uniform float t,br,asp,niv;
+const FINAL = `${RUIDO}${TONO} uniform sampler2D D,M; uniform float hay; uniform vec2 res; uniform float t,br,asp,niv;
 void main(){ vec2 q=(uv-.5)*vec2(asp,1.); vec3 h=textureLod(D,uv,0.).rgb; vec3 g1=textureLod(D,uv,niv+2.).rgb,g2=textureLod(D,uv,niv+4.).rgb,g3=textureLod(D,uv,niv+5.6).rgb;
   vec3 f=mix(vec3(.0085,.047,.060),vec3(.0016,.0095,.014),smoothstep(0.,1.05,length(q-vec2(.12,.10)))); f*=.8+.4*fbm(q*2.1+t*.012);
+  // Humo nuevo que nace en el dedo
+  if(hay>.5) for(int i=0;i<3;i++){ float k=float(i); vec2 w=q*(6.5+k*2.)+vec2(k*7.3,t*.16+k); vec2 de=(vec2(ruido(w),ruido(w+vec2(31.,17.)))-.5)*.72+(vec2(ruido(w*2.3+9.),ruido(w*2.3+vec2(5.,23.)))-.5)*.34; float es=texture(M,uv+de*vec2(1./asp,1.)*(.040+.030*k)).z; es*=es/(es+.25);
+    h+=mix(k<1.5?vec3(1.,.46,.24):vec3(.42,.78,.76),vec3(1.,.90,.80),smoothstep(.15,.95,es))*es*(.45+.75*ruido(w*4.+de*9.)); }
   vec3 c=f+h*.86+g1*.10+g2*.13+g3*.16; float m=max(c.r,max(c.g,c.b)); c=mix(c,vec3(m)*vec3(1.,.93,.86),smoothstep(.9,3.2,m)*.5);
   c*=1.-.30*pow(length(q/vec2(max(asp,1.),1.))*1.35,3.); c=tono(c*1.32); c+=(hash(gl_FragCoord.xy+fract(t))-.5)/150.; o=vec4(c,1.); }`;
 
 export function seda(g) {
   const { gl } = g, lamina = g.programa(HUMO, LAMINA), final = g.programa(FINAL), tope = (x, m) => Math.max(-m, Math.min(m, x));
-  let f = null, luz = null, borde = null;
+  let f = null, luz = null, borde = null, trazo = -99;
   const medir = (e) => {
     const w = gl.drawingBufferWidth, h = gl.drawingBufferHeight;
     if (!luz || luz.w !== w || luz.h !== h) { if (luz) g.borrar(luz); if (borde) g.borrar(borde); luz = g.textura(w, h); g.conNiveles(luz); borde = g.suave(w, h); }
-    if (!f || Math.abs(f.asp - e.asp) > 0.02) { f?.soltar(); f = new Fluido(g, e.asp, e.movil ? 112 : 144, e.movil ? 112 : 144); }
+    if (!f || Math.abs(f.asp - e.asp) > 0.02) { f?.soltar(); f = new Fluido(g, e.asp, e.movil ? 112 : 144, 448); }
   };
   const simular = (e, dt) => f.paso(dt, { disVel: 1.1, disDesp: 0.34, vorticidad: 0, extra: () => {
-    const vx = e.dx * e.asp, v = Math.hypot(vx, e.dy);
-    if (e.dentro && v > 0.0003) f.gota('vel', [e.x, e.y], [tope(vx * 5, 0.30), tope(e.dy * 5, 0.30), 0, 0], 0.13);
-    if (e.toque) for (let i = 0; i < 6; i++) { const a = i / 6 * 6.283; f.gota('vel', [e.x + Math.cos(a) * 0.06 / e.asp, e.y + Math.sin(a) * 0.06], [Math.cos(a) * 0.26, Math.sin(a) * 0.26, 0, 0], 0.08); }
-    e.toque = false;
+    if (e.trazos.length) trazo = e.t;
+    for (const { de, a, toque } of e.trazos) {
+      const vx = (a[0] - de[0]) * e.asp, vy = a[1] - de[1], v = Math.hypot(vx, vy);
+      if (v > 0.0003) {
+        // La tela se va con el dedo en el momento, y el aire que empuja la sigue moviendo después
+        f.gota('desp', a, [tope(vx * 0.55, 0.06), tope(vy * 0.55, 0.06), 0, 0], 0.13, de);
+        f.gota('desp', a, [0, 0, Math.min(0.55, 0.16 + v * 7), 0], 0.0085, de);
+        f.gota('vel', a, [tope(vx * 4, 0.28), tope(vy * 4, 0.28), 0, 0], 0.12, de);
+      }
+      if (toque) { f.gota('desp', a, [0, 0, 0.6, 0], 0.016); for (let i = 0; i < 6; i++) { const w = i / 6 * 6.283; f.gota('vel', [a[0] + Math.cos(w) * 0.06 / e.asp, a[1] + Math.sin(w) * 0.06], [Math.cos(w) * 0.26, Math.sin(w) * 0.26, 0, 0], 0.08); } }
+    }
   } });
   return {
     medir, simular,
@@ -74,7 +84,7 @@ export function seda(g) {
       gl.disable(gl.BLEND);
       if (borde) g.volcar(borde, luz);
       g.conNiveles(luz);
-      g.pasar(final, null, { D: luz, res: [luz.w, luz.h], niv: Math.log2(luz.h / 512), t: e.t, br: e.br, asp: e.asp });
+      g.pasar(final, null, { D: luz, M: f.desp.a, hay: e.t - trazo < 12 ? 1 : 0, res: [luz.w, luz.h], niv: Math.log2(luz.h / 512), t: e.t, br: e.br, asp: e.asp });
     },
   };
 }
